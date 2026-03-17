@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Network Topology Visualizer</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Network Topology Visualizer</h1>
+      <div class="toolbar">
+        <button onclick="addDevice('router')">+ Router</button>
+        <button onclick="addDevice('switch')">+ Switch</button>
+        <button onclick="addDevice('pc')">+ PC</button>
+        <button onclick="addDevice('server')">+ Server</button>
+        <button onclick="addDevice('firewall')">+ Firewall</button>
+        <button class="btn-danger" onclick="clearTopology()">Clear</button>
+        <button class="btn-info" onclick="loadDemo()">Load Demo</button>
+      </div>
+    </header>
+    <div class="workspace">
+      <div class="sidebar">
+        <h3>Devices</h3>
+        <div id="deviceList"></div>
+        <h3>Connect</h3>
+        <select id="devA"><option>-- Device A --</option></select>
+        <input type="text" id="linkLabel" placeholder="Link label (e.g. Gi0/0)" />
+        <select id="devB"><option>-- Device B --</option></select>
+        <button onclick="connectDevices()">Connect</button>
+        <h3>Selected Device</h3>
+        <div id="deviceInfo" class="device-info">Click a device</div>
+      </div>
+      <div class="canvas-wrapper">
+        <svg id="canvas" width="800" height="600">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+                    markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#4ade80"/>
+            </marker>
+          </defs>
+          <g id="links"></g>
+          <g id="nodes"></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
